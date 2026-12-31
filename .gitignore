@@ -1,0 +1,5 @@
+/_build/
+/deps/
+/onto
+*.ez
+erl_crash.dump

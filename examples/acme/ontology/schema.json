@@ -1,0 +1,30 @@
+{"name": "Acme Air operations",
+ "description": "A made-up airline: what a delay touches, and who may do something about it.",
+ "classes": {
+  "Flight": {"description": "One scheduled departure"},
+  "Aircraft": {"description": "One physical plane", "source_of_truth": "fleet system"},
+  "Person": {}, "Pilot": {"is_a": "Person"}, "Dispatcher": {"is_a": "Person"},
+  "Airport": {"description": "Identified by IATA code"}},
+ "properties": {
+  "uses": {"domain": "Flight", "range": "Aircraft", "max": 1, "required": true, "description": "Aircraft assigned to the flight"},
+  "flown_by": {"domain": "Flight", "range": "Pilot", "required": true},
+  "departs_from": {"domain": "Flight", "range": "Airport", "max": 1},
+  "next_leg": {"domain": "Flight", "range": "Flight", "max": 1, "description": "The flight the same aircraft operates afterwards"},
+  "delay_minutes": {"domain": "Flight", "range": "integer", "max": 1},
+  "turnaround_slack": {"domain": "Flight", "range": "integer", "max": 1, "description": "Minutes of delay the next leg can absorb"},
+  "at_risk": {"domain": "Flight", "range": "boolean", "max": 1, "description": "Inferred: likely to leave late"},
+  "maintenance": {"domain": "Aircraft", "range": {"enum": ["ok", "due", "grounded"]}, "max": 1, "required": true},
+  "hours_left": {"domain": "Pilot", "range": "number", "max": 1, "description": "Duty hours left today"},
+  "base": {"domain": "Person", "range": "Airport", "max": 1}},
+ "rules": [
+  {"id": "delay-hits-next-leg", "description": "A delay longer than the slack puts the next leg at risk", "if": [["?f", "next_leg", "?n"], ["?f", "delay_minutes", "?d"], ["?n", "turnaround_slack", "?s"], ["?d", ">", "?s"]], "then": [["?n", "at_risk", true]]},
+  {"id": "risk-spreads", "description": "A flight at risk puts its next leg at risk", "if": [["?f", "at_risk", true], ["?f", "next_leg", "?n"]], "then": [["?n", "at_risk", true]]},
+  {"id": "no-grounded-aircraft", "description": "Grounded aircraft don't fly", "if": [["?f", "uses", "?a"], ["?a", "maintenance", "grounded"]], "violation": "?f is assigned ?a, which is grounded"},
+  {"id": "crew-hours", "description": "Pilots need at least two duty hours left", "severity": "warning", "if": [["?f", "flown_by", "?p"], ["?p", "hours_left", "<", 2]], "violation": "?p may run out of hours on ?f"}],
+ "actions": {
+  "swap_aircraft": {"description": "Put another aircraft on a flight", "on": "Flight", "params": {"aircraft": "Aircraft"},
+   "who": [["?actor", "is_a", "Dispatcher"], ["?target", "departs_from", "?airport"], ["?actor", "base", "?airport"]],
+   "forbidden": [{"if": [["?other", "uses", "?aircraft"], ["?other", "!=", "?target"]], "because": "?aircraft is already assigned to another flight"}],
+   "approval": [{"if": [["?aircraft", "maintenance", "due"]], "from": "maintenance control"}],
+   "effects": [["?target", "uses", "?aircraft"]],
+   "how": "opsctl assign --flight ?target --tail ?aircraft"}}}

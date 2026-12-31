@@ -1,0 +1,5 @@
+%{
+  "libgraph": {:hex, :libgraph, "0.16.0", "3936f3eca6ef826e08880230f806bfea13193e49bf153f93edcf0239d4fd1d07", [:mix], [], "hexpm", "41ca92240e8a4138c30a7e06466acc709b0cbb795c643e9e17174a178982d6bf"},
+  "retex": {:hex, :retex, "0.1.12", "3609705d5117f61e092cf96a98424087c5dfa1d09d8a62929ca9f72b8c9e43de", [:mix], [{:libgraph, "~> 0.16.0", [hex: :libgraph, repo: "hexpm", optional: false]}, {:uuid_tools, "~> 0.1.0", [hex: :uuid_tools, repo: "hexpm", optional: false]}], "hexpm", "6cb6cb4a8f6cfdbbd7cb625dc0d4351fe9d7ffec4856e50c3505411483063cbe"},
+  "uuid_tools": {:hex, :uuid_tools, "0.1.1", "e94e05551dcfd085a127c11112b0e6d24a98963659bf2f16615745c492e00e38", [:mix], [], "hexpm", "eafa199917316fece589c8768427c0bac6d6959a523482d130f1997a674c0da4"},
+}
