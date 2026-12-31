@@ -5,6 +5,34 @@
 An ontology for a company or a project that any AI agent can use, reasoned over with
 [Retex](https://github.com/lorenzosinisi/retex).
 
+## Add it to your project with an AI agent
+
+Open your coding agent (Claude Code, Cursor, Codex…) in the project you want to model and
+paste this prompt:
+
+```text
+Add an ontology to this project with RetexOntology
+(https://github.com/lorenzosinisi/retex_ontology).
+
+1. Install the `onto` command. It needs Elixir 1.18 or later: check `elixir --version`,
+   and if it's older, use a version manager (asdf, mise) to get 1.18+ rather than
+   changing the system install. Then run:
+     mix escript.install github lorenzosinisi/retex_ontology --force
+   Make sure the escripts folder it prints is on my PATH, and that `onto help` runs.
+2. In this project's root, run `onto init "<project name>"` and `onto skill`.
+   This creates ontology/ and installs the skill in .claude/skills/ontology.
+3. Read .claude/skills/ontology/SKILL.md and references/modeling.md, and follow them.
+4. Before modeling anything, propose three to five questions the ontology should answer
+   or actions it should guard, based on what you see in the code, and ask me to pick.
+5. Read the code, `define` only the classes and properties those questions need, and
+   show me the draft. Then `assert` facts in batches, each with a source I can check
+   (file:line). Ask me before adding any rule or action: they're policy.
+6. Run `onto validate`, answer my questions with `onto query`, and tell me what you
+   found. Don't commit or push anything without asking.
+```
+
+Prefer to do it by hand? See [Install](#install) below.
+
 It records what exists, how it connects, which rules apply and who may do what. The Rete
 network infers what follows. Agents then ask instead of guessing:
 
