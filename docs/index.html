@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetexOntology</title>
+<meta name="claude:search" content="Landing page for RetexOntology, an open-source ontology for AI agents reasoned over with a Rete engine. Shows terminal examples of what-if questions, guarded actions that are allowed, need approval or are denied, and refused facts, using a small CRM. Looks like a developer tool homepage with green and pink colour blocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0b0b0b;--em:#00a86b;--pk:#ffd6e0;--bg:#fff;--night:#04140d;--red:#e5232b;--amber:#ffb020}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;gap:28px;padding:20px max(5vw,16px);background:var(--em);font-weight:600;font-size:16px}
+nav .logo{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;margin-right:auto}
+nav a{text-decoration:none}
+nav .gh{background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px}
+@media(max-width:640px){nav .hide{display:none}}
+.hero{background:var(--em);padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+@media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(44px,6vw,80px);line-height:1;font-weight:800;margin:0 0 22px;letter-spacing:-.02em}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:22px;line-height:1.15;margin:0 0 8px;font-weight:800}
+.sub{font-size:20px;max-width:34ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;font-size:17px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.install{font:15px/1 "JetBrains Mono",monospace;background:rgba(0,0,0,.12);padding:16px 18px;border-radius:10px;margin-top:22px;max-width:520px;overflow-x:auto;white-space:nowrap}
+.term{background:var(--night);color:#d9efe4;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4);overflow:hidden;font:14.5px/1.6 "JetBrains Mono",ui-monospace,monospace}
+.term .bar{display:flex;gap:8px;padding:12px 14px;background:#0b2219;align-items:center}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#2a4a3b}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:10px;font-size:13px;color:#7fa593}
+.term pre{margin:0;padding:18px 20px 22px;overflow-x:auto;font:inherit}
+.p{color:#7fa593}.c{color:#fff;font-weight:600}.g{color:#3ee09a;font-weight:600}.y{color:var(--amber);font-weight:600}.r{color:#ff6b6b;font-weight:600}.k{color:var(--pk)}.m{color:#7fa593}
+.heroart{position:relative;padding-bottom:40px}
+.heroart .term + .term{position:absolute;right:-10px;bottom:-30px;width:68%;transform:rotate(1.2deg)}
+@media(max-width:960px){.heroart .term + .term{position:static;width:auto;transform:none;margin-top:16px}.heroart{padding-bottom:0}}
+.strip{background:var(--ink);color:#fff;padding:22px max(5vw,16px)}
+.strip .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:16px}
+.strip b{color:var(--em)}
+.lead{font-size:19px;max-width:62ch;margin:0 0 36px}
+/* graph section */
+.graph{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:960px){.graph{grid-template-columns:minmax(0,1fr)}}
+svg.g{width:100%;height:auto;display:block}
+svg.g text{font:600 14px "Schibsted Grotesk",sans-serif}
+.legendless{font-size:16px;margin:0 0 12px}
+/* actions */
+.pink{background:var(--pk)}
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.verdicts{grid-template-columns:minmax(0,1fr)}}
+.v{background:#fff;border-radius:14px;overflow:hidden;border:2px solid var(--ink);display:flex;flex-direction:column}
+.v .head{padding:14px 18px;font:600 15px "JetBrains Mono",monospace;border-bottom:2px solid var(--ink)}
+.v.ok .head{background:var(--em)}.v.ask .head{background:var(--amber)}.v.no .head{background:var(--red);color:#fff}
+.v .term{border-radius:0;box-shadow:none;flex:1}
+.v p{margin:0;padding:14px 18px;font-size:16px}
+/* refuse */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:960px){.two{grid-template-columns:minmax(0,1fr)}}
+/* how */
+.dark{background:var(--night);color:#eef5f1}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.step{padding:22px 22px 26px;border-left:3px solid var(--em)}
+.step b{display:block;font-size:38px;line-height:1;color:var(--em);margin-bottom:12px;font-weight:800}
+.step p{margin:0;font-size:16px;color:#b9cfc4}
+.step code{color:var(--pk);font:14px "JetBrains Mono",monospace}
+/* ways */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ways{grid-template-columns:minmax(0,1fr)}}
+.way{border:2px solid var(--ink);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.way:nth-child(1){background:var(--em)}.way:nth-child(3){background:var(--pk)}
+.way p{margin:0;font-size:16px}
+.way code{font:14px/1.5 "JetBrains Mono",monospace;background:rgba(0,0,0,.08);padding:10px 12px;border-radius:8px;display:block;overflow-x:auto;white-space:pre}
+footer{background:var(--em);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer h2{margin:0}
+</style>
+</head>
+<body>
+<nav><span class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#0b0b0b"/><circle cx="22" cy="6" r="4" fill="#0b0b0b"/><circle cx="14" cy="22" r="4" fill="#ffd6e0" stroke="#0b0b0b" stroke-width="2"/><path d="M6 6L14 22M22 6L14 22M6 6H22" stroke="#0b0b0b" stroke-width="2"/></svg>RetexOntology</span>
+<a class="hide" href="#how">How it works</a><a class="hide" href="#ways">Use it</a><a class="gh" href="https://github.com/lorenzosinisi/retex_ontology">GitHub</a></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+<div>
+<h1>Your agents stop guessing.</h1>
+<p class="sub">A shared model of your company that AI agents query: what exists, how it connects, which rules apply and who may do what. A Rete engine works out the rest.</p>
+<div class="cta"><a class="btn" href="https://github.com/lorenzosinisi/retex_ontology">Get it on GitHub</a><a class="btn alt" href="#ways">Skill · MCP · CLI · Elixir</a></div>
+<div class="install">onto init "My company" &amp;&amp; onto skill</div>
+</div>
+<div class="heroart">
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>crm — onto</span></div>
+<pre><span class="p">$</span> <span class="c">onto what-if jane contact_status left</span>
+<span class="m">Nothing was saved. This would happen:</span>
+Recorded:
+- jane contact_status left
+
+<span class="g">Newly inferred:</span>
+- <span class="k">acme-eu-expansion</span> at_risk <span class="g">true</span>
+- <span class="k">acme-renewal</span> at_risk <span class="g">true</span>
+
+No longer true:
+- jane contact_status active</pre></div>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>agent tool call</span></div>
+<pre><span class="p">$</span> <span class="c">onto can apply_discount acme-renewal \
+    --as maria --param pct=25</span>
+<span class="y">NEEDS APPROVAL</span> from the sales director</pre></div>
+</div>
+</div></header>
+
+<div class="strip"><div class="wrap">
+<span><b>Two files</b> in git, reviewed like code</span>
+<span><b>Every fact</b> carries its source</span>
+<span><b>Inferred facts</b> are derived, never stored</span>
+<span><b>Apache-2.0</b> open source</span>
+</div></div>
+
+<section class="band"><div class="wrap graph">
+<div>
+<h2>One rule. Every deal it touches.</h2>
+<p class="lead">Jane champions two deals, one at Acme and one at its EU subsidiary. Nobody wrote "flag these two". One rule does: <em>if a deal's champion has left, the deal is at risk</em>. The Rete network finds every place the facts match, the moment they change.</p>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>schema.json</span></div>
+<pre>{<span class="k">"id"</span>: <span class="g">"champion-left"</span>,
+ <span class="k">"if"</span>:   [[<span class="g">"?d"</span>, <span class="g">"champion"</span>, <span class="g">"?c"</span>],
+          [<span class="g">"?c"</span>, <span class="g">"contact_status"</span>, <span class="g">"left"</span>]],
+ <span class="k">"then"</span>: [[<span class="g">"?d"</span>, <span class="g">"at_risk"</span>, <span class="y">true</span>]]}</pre></div>
+</div>
+<svg class="g" viewBox="0 0 620 470" role="img" aria-label="Jane is champion of acme-renewal and acme-eu-expansion; when she leaves, both deals are inferred at risk. Acme EU is a subsidiary of Acme.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b0b0b"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e5232b"/></marker></defs>
+<g fill="none" stroke="#0b0b0b" stroke-width="2">
+<path d="M310 92 C230 140 170 170 150 214" marker-end="url(#a)"/>
+<path d="M310 92 C390 140 450 170 470 214" marker-end="url(#a)"/>
+<path d="M150 262 L150 352" marker-end="url(#a)"/>
+<path d="M470 262 L470 352" marker-end="url(#a)"/>
+<path d="M398 376 L222 376" marker-end="url(#a)" stroke-dasharray="6 5"/>
+</g>
+<g font-size="13" fill="#0b0b0b">
+<text x="196" y="150" text-anchor="middle">champion of</text>
+<text x="424" y="150" text-anchor="middle">champion of</text>
+<text x="160" y="312">for_account</text>
+<text x="480" y="312">for_account</text>
+<text x="310" y="366" text-anchor="middle">subsidiary_of</text>
+</g>
+<rect x="240" y="40" width="140" height="52" rx="26" fill="#0b0b0b"/><text x="310" y="64" fill="#fff" text-anchor="middle">jane</text><text x="310" y="82" fill="#ff8f8f" text-anchor="middle" style="font-size:12px">status: left</text>
+<rect x="40" y="214" width="220" height="48" rx="8" fill="#ffd6e0" stroke="#e5232b" stroke-width="3"/><text x="150" y="243" text-anchor="middle">acme-renewal · $240k</text>
+<rect x="360" y="214" width="220" height="48" rx="8" fill="#ffd6e0" stroke="#e5232b" stroke-width="3"/><text x="470" y="243" text-anchor="middle">acme-eu-expansion · $80k</text>
+<rect x="78" y="352" width="144" height="48" rx="8" fill="#00a86b" stroke="#0b0b0b" stroke-width="2"/><text x="150" y="381" text-anchor="middle">acme</text>
+<rect x="398" y="352" width="144" height="48" rx="8" fill="#00a86b" stroke="#0b0b0b" stroke-width="2"/><text x="470" y="381" text-anchor="middle">acme-eu</text>
+<rect x="168" y="190" width="82" height="22" rx="11" fill="#e5232b"/><text x="209" y="205" fill="#fff" text-anchor="middle" style="font-size:12px">at_risk</text>
+<rect x="488" y="190" width="82" height="22" rx="11" fill="#e5232b"/><text x="529" y="205" fill="#fff" text-anchor="middle" style="font-size:12px">at_risk</text>
+<text x="310" y="448" text-anchor="middle" style="font-size:13px;font-weight:400" fill="#5b5f5d">Red: inferred by the rule, never stored</text>
+</svg>
+</div></section>
+
+<section class="band pink" id="guard"><div class="wrap">
+<h2>Policy in one place, not in forty prompts.</h2>
+<p class="lead">Before an agent acts, it asks <code>can</code>, as the person it acts for. The answer comes from the ontology's rules, so every agent, script and teammate gets the same one.</p>
+<div class="verdicts">
+<div class="v ok"><div class="head">ALLOWED</div><div class="term"><pre><span class="p">$</span> <span class="c">onto can apply_discount \
+  acme-renewal --as maria \
+  --param pct=10</span>
+<span class="g">ALLOWED</span>: apply_discount
+acme-renewal by maria
+
+How: Set the discount on the
+deal in the CRM and log the
+reason</pre></div><p>Maria owns the deal and 10% is within policy. The agent goes ahead and records the effect.</p></div>
+<div class="v ask"><div class="head">NEEDS APPROVAL</div><div class="term"><pre><span class="p">$</span> <span class="c">onto can apply_discount \
+  acme-renewal --as maria \
+  --param pct=25</span>
+<span class="y">NEEDS APPROVAL</span> from the
+sales director: apply_discount
+acme-renewal by maria</pre></div><p>Over 15% needs the director. "The user said go ahead" doesn't count.</p></div>
+<div class="v no"><div class="head">DENIED</div><div class="term"><pre><span class="p">$</span> <span class="c">onto can apply_discount \
+  acme-renewal --as tom \
+  --param pct=10</span>
+<span class="r">DENIED</span>: apply_discount
+acme-renewal by tom
+
+- tom is not allowed: needs
+  acme-renewal owned_by tom</pre></div><p>Not Tom's deal. The agent passes on the reason and stops.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+<div>
+<h2>Bad facts don't get in.</h2>
+<p class="lead">Facts that don't fit the model are refused, and facts that break a rule are shown to you before they're recorded. Every recorded fact keeps a source someone can check: a file and line, a URL, "Ana, 3 March".</p>
+</div>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>crm — onto</span></div>
+<pre><span class="p">$</span> <span class="c">onto what-if '{"add": [
+  ["initech-deal", "is_a", "Deal"],
+  ["initech-deal", "for_account", "globex"],
+  ["initech-deal", "amount", 150000]]}'</span>
+<span class="m">Nothing was saved. This would happen:</span>
+
+<span class="r">New problems:</span>
+- <span class="r">error</span>: initech-deal is over 100k but
+  has no owner <span class="m">[rule big-deal-needs-owner]</span></pre></div>
+</div></section>
+
+<section class="band dark" id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="lead" style="color:#b9cfc4">Classes, properties, rules and actions compile into one Rete network, built on <a href="https://github.com/lorenzosinisi/retex">Retex</a>. It's the matching algorithm behind classic expert systems, and it updates incrementally, so "what follows from this change?" stays cheap.</p>
+<div class="flow">
+<div class="step"><b>Model</b><p>Classes, properties, rules and actions in <code>schema.json</code>.</p></div>
+<div class="step"><b>Record</b><p>One fact per line in <code>facts.jsonl</code>, each with its source.</p></div>
+<div class="step"><b>Infer</b><p>Transitive, inverse and symmetric links, plus your rules, derived live.</p></div>
+<div class="step"><b>Ask</b><p><code>query</code>, <code>explain</code>, <code>what_if</code>, <code>can</code>, from any agent.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="ways"><div class="wrap">
+<h2>Four ways in. Same two files.</h2>
+<p class="lead">Pick whatever your agents already speak.</p>
+<div class="ways">
+<div class="way"><h3>Agent skill</h3><p>Instructions for Claude Code and any agent that reads <code style="display:inline;padding:2px 6px">SKILL.md</code>.</p><code>onto skill</code></div>
+<div class="way"><h3>MCP server</h3><p>Over stdio, with tools named <code style="display:inline;padding:2px 6px">ontology_*</code>.</p><code>onto mcp --dir ontology</code></div>
+<div class="way"><h3>Command line</h3><p>Every operation, scriptable, with JSON input for batches.</p><code>onto overview
+onto explain S P O</code></div>
+<div class="way"><h3>Elixir library</h3><p>Guard the code that performs an action.</p><code>Action.check(onto,
+  "deploy", "checkout",
+  actor: user.id)</code></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h2>Give your agents a model, not a guess.</h2>
+<div class="cta"><a class="btn" href="https://github.com/lorenzosinisi/retex_ontology">github.com/lorenzosinisi/retex_ontology</a></div>
+</div></footer>
+</body>
+</html>

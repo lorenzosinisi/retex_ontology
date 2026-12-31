@@ -1,0 +1,59 @@
+{
+  "name": "Example CRM",
+  "classes": {
+    "Account": {"description": "A customer company"},
+    "Contact": {"description": "A person at an account"},
+    "Deal": {"description": "An open sales opportunity"},
+    "Rep": {"description": "A salesperson"}
+  },
+  "properties": {
+    "amount": {"domain": "Deal", "range": "number", "max": 1},
+    "at_risk": {"domain": "Deal", "range": "boolean", "max": 1},
+    "champion": {"domain": "Deal", "range": "Contact", "max": 1},
+    "contact_status": {"domain": "Contact", "range": {"enum": ["active", "left"]}, "max": 1},
+    "discount_pct": {"domain": "Deal", "range": "number", "max": 1},
+    "for_account": {"domain": "Deal", "range": "Account", "max": 1, "required": true},
+    "in_dispute": {"domain": "Account", "range": "boolean", "max": 1},
+    "owned_by": {"domain": ["Deal", "Account"], "range": "Rep", "max": 1},
+    "stage": {
+      "domain": "Deal",
+      "range": {"enum": ["discovery", "proposal", "negotiation", "won", "lost"]},
+      "max": 1
+    },
+    "subsidiary_of": {"domain": "Account", "range": "Account", "transitive": true},
+    "works_at": {"domain": "Contact", "range": "Account", "max": 1}
+  },
+  "rules": [
+    {
+      "id": "champion-left",
+      "if": [["?d", "champion", "?c"], ["?c", "contact_status", "left"]],
+      "then": [["?d", "at_risk", true]]
+    },
+    {
+      "id": "big-deal-needs-owner",
+      "if": [
+        ["?d", "is_a", "Deal"],
+        ["?d", "amount", ">=", 100000],
+        ["not", "?d", "owned_by", "_"]
+      ],
+      "violation": "?d is over 100k but has no owner",
+      "severity": "error"
+    }
+  ],
+  "actions": {
+    "apply_discount": {
+      "on": "Deal",
+      "params": {"pct": "number"},
+      "who": [["?target", "owned_by", "?actor"]],
+      "forbidden": [
+        {
+          "if": [["?target", "for_account", "?a"], ["?a", "in_dispute", true]],
+          "because": "the account has an open billing dispute"
+        }
+      ],
+      "approval": [{"if": [["?pct", ">", 15]], "from": "the sales director"}],
+      "effects": [["?target", "discount_pct", "?pct"]],
+      "how": "Set the discount on the deal in the CRM and log the reason"
+    }
+  }
+}

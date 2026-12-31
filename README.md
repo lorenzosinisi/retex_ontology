@@ -1,5 +1,7 @@
 # RetexOntology
 
+![Your agents stop guessing: onto what-if and onto can in a terminal](docs/screenshots/hero.png)
+
 An ontology for a company or a project that any AI agent can use, reasoned over with
 [Retex](https://github.com/lorenzosinisi/retex).
 
@@ -16,6 +18,25 @@ Newly inferred:
 $ onto can swap_aircraft AA284 --as ana --param aircraft=I-ACMC
 NEEDS APPROVAL from maintenance control: swap_aircraft AA284 by ana
 ```
+
+### See it on a CRM
+
+The screenshots below come from [`examples/crm`](examples/crm), a small sales model.
+Run `cd examples/crm` and try the same commands. The landing page they're taken from is
+[`docs/index.html`](docs/index.html).
+
+**One rule, every deal it touches.** When Jane leaves, both deals she champions are
+inferred at risk, including the one at Acme's EU subsidiary.
+
+![A rule marks both of Jane's deals at risk](docs/screenshots/rule.png)
+
+**Policy in one place.** Agents call `can` before they act, as the person they act for.
+
+![apply_discount: allowed, needs approval, denied](docs/screenshots/guarded-actions.png)
+
+**How it works.**
+
+![Model, record, infer, ask](docs/screenshots/how-it-works.png)
 
 You can use it four ways, all on the same two files:
 
